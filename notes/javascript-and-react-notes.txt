@@ -1,0 +1,634 @@
+Javascript And React Notes
+Source: js and react.pdf
+
+JavaScript is a high-level, interpreted, dynamically typed programming language mainly
+used to make web pages interactive and dynamic.Originally JavaScript was created to run
+inside the browser, but today it can also run on servers using Node.js, which is why it is
+widely used in full-stack development.
+Interpreted Language - JavaScript does not need compilation. The browser reads and
+executes the code directly. Dynamically Typed- You don't need to define variable types.
+Single Threaded - JavaScript executes code one task at a time using a single call
+stack.However, it can still perform asynchronous tasks using the event loop.
+var is function-scoped, while let and const are block-scoped.
+if (true) {
+  var a = 10;
+  let b = 20;
+  const c = 30;
+}
+console.log(a); // works
+console.log(b); // error
+console.log(c); // error
+Here, a is accessible outside the block because var ignores block scope and only follows
+the function scope. But b and c exist only inside the {} block.
+var allows redeclaration, but let and const do not.
+var x = 10;
+var x = 20;   // allowed
+
+let y = 10;
+let y = 20;   // error
+
+var and let allow reassignment, but const does not.
+let a = 5;
+a = 10; // allowed
+
+const b = 5;
+b = 10; // error
+const means the variable reference cannot change after it is assigned.
+
+hoisting is a behavior that happens during the compilation phase before the code
+actually runs.Hoisting means JavaScript remembers variable and function names before
+
+running the code. When JavaScript runs your code, it does not execute line-by-line
+immediately. First, JavaScript scans the whole code and registers variables and functions.
+Only after that it starts executing the code.Because of this scanning step, variables and
+functions seem like they move to the top of the code. That behavior is called hoisting.
+󰍹 Phase 1 – Memory Creation (Hoisting phase)
+Before running the code, JavaScript scans the program and creates memory for variables.
+So it sees:
+var a = 10;
+But in this phase it only remembers the variable name, not the value.
+So memory looks like this:
+a : undefined
+󰍽 Phase 2 – Code Execution
+Now JavaScript runs the code line by line.
+Step 1
+console.log(a);
+At this moment the value of a is:
+undefined
+So it prints:
+undefined
+Step 2
+Next line runs:
+var a = 10;
+Now JavaScript assigns the value:
+a = 10
+Memory becomes: a : 10
+
+Two Main Categories of Data Types
+
+1. Primitive Data Types - string Number Boolean Undefined Null Symbol
+bigint JavaScript has only one number type for all numeric values.
+
+2. Non-Primitive (Reference) Data Types - object Array function
+Objects store data in key–value pairs.  Arrays store multiple values in a list.
+
+JavaScript has an operator called typeof to check the type of data.
+console.log(typeof "Hello"); // string
+console.log(typeof 10);      // number
+console.log(typeof true);    // boolean
+
+scope means where a variable can be accessed in your code. There are three main
+scopes in JavaScript. First is global scope. A variable declared outside any function or
+block is global, meaning it can be accessed anywhere in the program.
+
+let name = "Tinkal";
+
+function greet() {
+  console.log(name);
+}
+
+greet();
+console.log(name);
+
+Second is function scope. Variables declared inside a function can only be used inside that
+function.Third is block scope. This applies to variables declared with let and const inside
+blocks , read diff var if not clear.
+A closure happens when a function remembers variables from its outer scope even after the
+outer function has finished executing. A closure is when a function keeps access to variables
+from its outer function.
+this refers to the object that is calling the function. Who is calling the function? That
+becomes this.
+In JavaScript, every object has a hidden property called a prototype. This prototype is
+another object from which it can inherit properties and methods. If we try to access a
+property on an object and it is not found there, JavaScript automatically looks for it in its
+prototype. If it’s still not found, JavaScript continues searching up the chain of prototypes
+until it reaches null. This lookup process is called the prototype chain. This mechanism
+allows JavaScript to implement inheritance and reuse methods efficiently.Inherit simply
+means to receive or take something from another source. Inherit means one object can use
+properties or methods from another object.
+
+a class is a blueprint used to create objects. imagine you want to create many users. Instead
+of writing the same code again and again, you create a class. constructor → runs when
+object is created
+Constructor names usually start with a capital letter. A constructor in JavaScript is a
+special function used to create and initialize objects. It is usually called using the new
+keyword, which creates a new object, sets this to that object, and returns it.
+JavaScript is single-threaded, which means it can run only one task at a time. Asynchronous
+means JavaScript starts a task and continues running other code while waiting for the result.
+A callback is simply a function passed as an argument that will run later.However, when
+callbacks are nested deeply, the code becomes messy. This problem is called callback hell.
+function greet(name, callback) {
+  console.log("Hello " + name);
+  callback();
+}
+function done() {
+  console.log("Greeting finished");
+}
+greet("Tinkal", done);
+Hello Tinkal
+Greeting finished
+A Promise is an object that represents the eventual completion or failure of an
+asynchronous operation. JavaScript promises also have three states. JavaScript first
+executes normal code line by line.
+1. Pending
+ The task is still running.
+2. Fulfilled (Resolved)
+ The task finished successfully.
+3. Rejected
+ The task failed.
+JavaScript is single-threaded, which means it can run only one task at a time using the call
+stack. But in real applications we often perform asynchronous tasks like API calls, timers, or
+
+file operations. To handle these tasks without blocking the main thread, JavaScript uses
+something called the Event Loop.
+The event loop works with three main parts: Call Stack, Web APIs (or Node APIs), and the
+Callback Queue.
+The Call Stack is where JavaScript runs functions step by step. When an asynchronous
+task like setTimeout or an API request is called, it is handled by Web APIs or Node APIs
+outside the call stack. After the task finishes, its callback function goes into the Callback
+Queue.The Event Loop keeps checking the call stack. When the call stack becomes empty,
+the event loop moves the callback from the queue into the call stack so it can be executed.
+JavaScript is single-threaded, so it executes one task at a time using the call stack. When an
+asynchronous task like an API request or setTimeout is called, it is handled by Web APIs
+or Node APIs instead of blocking the call stack.
+After the task finishes, its callback function is placed in the Callback Queue, which is a
+queue that stores completed asynchronous tasks waiting to run.
+The Event Loop continuously checks the Call Stack. When the call stack becomes empty,
+the event loop moves the callback from the callback queue to the call stack, and then the
+function gets executed.
+In JavaScript’s event loop system, asynchronous tasks are divided into macrotasks and
+microtasks. Both are queues that store callbacks waiting to be executed, but they have
+different priorities.
+Microtasks have higher priority than macrotasks, so they are executed first when the call
+stack becomes empty.
+Microtasks are small high-priority tasks that are executed immediately after the current code
+finishes and before the event loop processes macrotasks.
+Common examples of microtasks are Promise callbacks like .then(), .catch(),
+.finally()
+Macrotasks are normal asynchronous tasks that are executed after
+microtasks. Examples include setTimeout, setInterval, setImmediate,
+and some I/O operations.
+JavaScript always runs:
+1. Current synchronous code
+2. All microtasks
+3. Then one macrotask
+Debouncing is a technique that delays the execution of a function until a specified time has
+passed since the last event occurred. It is commonly used to reduce unnecessary function
+calls, such as API requests during user input.
+
+Debounce: run after the events stop.
+Throttle: run at most once every fixed time interval.Throttling means limiting how often a
+function can run.Even if the event fires many times, the function will run only once in a fixed
+time interval.
+Debouncing delays the execution of a function until the events stop for a specific time, while
+throttling ensures the function runs at most once within a given time interval.
+Currying is used in JavaScript to break down complex function calls into smaller, more
+manageable steps. It transforms a function with multiple arguments into a series of functions,
+each taking a single argument.
+It converts a function with multiple parameters into a sequence of functions.
+Each function takes a single argument and returns another function until all arguments are
+received.
+Memoization is an optimization technique where we store the result of a function call and
+reuse that result when the same input occurs again, instead of recalculating it. This helps
+improve performance by avoiding repeated computations.
+Memoization and caching are both techniques used to store results to improve
+performance.The difference is that memoization stores the results of function calls based on
+their input parameters, while caching is a more general technique used to store any type of
+data for faster access.
+Imagine this HTML:
+div
+ button
+When you click the button, the event does not stop there.
+ It moves up to the parent elements.
+Order:
+button → div → body → html → document
+So the event starts from the child and moves to the parent.
+This behavior is called Event Bubbling.
+Event bubbling is a behavior in JavaScript where an event starts from the target element and
+then moves up through its parent elements in the DOM.
+Imagine you have many buttons inside a div.
+div
+
+├ button
+├ button
+├ button
+You could add 3 event listeners.
+But instead, you can add only one listener to the parent div.
+Why?
+Because events bubble up to the parent.
+So the parent can handle the event of its children.
+This technique is called Event Delegation.
+Event delegation is a technique where we add an event listener to a parent element to
+handle events for its child elements using event bubbling.
+A listener in JavaScript means a function that waits for an event to happen.
+It “listens” for something like:
+● a click
+● a key press
+● a mouse move
+● a form submit
+An array is a data structure that stores multiple values in a single variable, arranged in an
+ordered list.Each value in the array has a position called an index.Indexes always start from
+0.
+JavaScript arrays are flexible. let arr = [10, "hello", true, {name: "Tinkal"}];
+Arrays have two categories of methods.
+Mutating Methods
+They change the original array.
+Examples:
+● push
+● pop
+● shift
+● splice
+● sort
+
+Non-Mutating Methods
+They return a new array without changing the original.
+Examples:
+● map
+● filter
+● slice
+● concat
+push() adds one or more elements to the end of an array.
+pop() removes the last element from the array.pop() only removes one element (the last
+one) each time. It cannot remove multiple elements at once.
+1. Using splice() (most common)
+let arr = [1,2,3,4,5];
+arr.splice(2,2);
+console.log(arr);
+Result:
+[1,2,5]
+Explanation:
+arr.splice(startIndex, deleteCount)
+ Using slice() (creates a new array)
+let arr = ["apple","banana","grape","orange"];
+arr = arr.slice(0,2);
+console.log(arr);
+[ 'apple', 'banana' ]
+
+unshift() adds elements to the start of the array.
+shift() removes the first element of the array.
+
+forEach() is used to loop through every element of an array and run a function for each
+element.  array → run function on each element
+array.forEach(function(element, index, array) {
+
+});
+Parameters:
+● element → current value
+
+● index → position of the element
+
+● array → the original array
+
+But most of the time we only use element.
+const arr = ["apple","banana","grape","orange"];
+arr.forEach(function(myele,inde,d){
+    console.log(myele,inde,d)
+})
+apple 0 [ 'apple', 'banana', 'grape', 'orange' ]
+banana 1 [ 'apple', 'banana', 'grape', 'orange' ]
+grape 2 [ 'apple', 'banana', 'grape', 'orange' ]
+orange 3 [ 'apple', 'banana', 'grape', 'orange' ]
+
+
+let arr = [1,2,3];
+let result = arr.forEach(n => n * 2);
+console.log(result);
+Output:
+undefined
+
+So remember:
+forEach → only executes
+map → returns new array
+map() creates a new array by transforming each element of the original array.
+let numbers = [1,2,3];
+let result = numbers.map(num => num * 2);
+console.log(result);
+[2,4,6] Each value is transformed, and a new array is returned.
+map() does NOT change the original array map() always returns a new array
+filter() creates a new array that contains only the elements that satisfy a condition.
+let numbers = [1,2,3,4,5,6];
+let result = numbers.filter(num => num % 2 === 0);
+console.log(result);
+let arr = [5,12,8,20];
+let result = arr.filter(n => n > 10);
+console.log(result);
+reduce() is used to take an array and reduce it to a single value.That value could be:
+● a number
+● an object
+● another array
+● anything
+array.reduce((accumulator, currentValue) => {
+}, initialValue);
+Parameters:
+● accumulator → stores the result of previous steps
+● currentValue → current element of the array
+● initialValue → starting value of accumulator
+let arr = [1,2,3,4];
+
+let sum = arr.reduce((acc, curr) => {
+  return acc + curr;
+}, );
+console.log(sum);
+find() returns the first element that matches a condition.
+some() checks if at least one element satisfies a condition. every() checks if all
+elements satisfy the condition. Returns true or false.
+slice() — when you want a copy of part of the array
+Suppose you only want the first three users to show on the home page, but you don’t want
+to change the original list.
+So you copy a portion of the array.
+let users = [101,102,103,104,105]
+let firstThree = users.slice(0,3)
+console.log(firstThree) // [101,102,103]
+console.log(users)      // [101,102,103,104,105]
+Purpose:
+ Use slice() when you want a piece of the array but keep the original unchanged.
+splice() — when you want to change the array
+Now imagine you have a todo list:
+["task1","task2","task3","task4"]
+You completed task3, so you want to remove it from the list.
+let tasks = ["task1","task2","task3","task4"]
+tasks.splice(2,1)
+console.log(tasks)
+Result:
+["task1","task2","task4"]
+Here we modified the original array.
+
+splice() is used when you want to:
+● remove items
+● add items
+● replace items
+
+An object is a collection of key–value pairs used to store related data.
+In JavaScript, primitive values like numbers, strings, and booleans are passed by value.
+That means when we assign them to another variable, a copy of the value is created. So
+changing one variable does not affect the other.
+But objects and arrays work differently. They are passed by reference. That means the
+variable stores a reference to the same object in memory. So if we change the object using
+one variable, the change will be visible through the other variable as well.
+Destructuring is a JavaScript feature that allows us to extract values from arrays or objects
+and assign them to variables in a simple and clean way.
+The spread operator, written as three dots (...) It is commonly used to copy arrays, merge
+arrays, or copy objects.
+A method is a function that is defined inside an object and can access the object's
+properties using this. A function is a reusable block of code that performs a task.
+for (initialization; condition; increment) {
+   code
+}
+OOP (Object-Oriented Programming) is a way of writing programs by organizing code
+around objects.
+The 4 main pillars of OOP
+Encapsulation - Data aur usko use karne wale functions ko ek jagah rakhna aur data ko
+direct change karne se bachana. Encapsulation means keeping data and methods together
+in a single object and controlling how the data is accessed or modified.
+Abstraction - Abstraction means hiding complex implementation details and showing only the
+necessary features to the user.
+Inheritance - Ek class dusri class ki properties aur methods use kar sakti hai. Inheritance
+allows one class to use the properties and methods of another class, which helps reuse
+existing code.
+
+Polymorphism - Matlab ek hi function ka behaviour different objects ke liye different ho
+sakta hai. Polymorphism is a concept where the same method can have different behavior
+depending on the object that calls it.
+Time complexity describes how the running time of an algorithm grows as the input size
+increases.
+Space Complexity means how much extra memory an algorithm uses when the input size
+increases.
+
+
+
+React
+React is a JavaScript library used for building fast and reusable user interfaces using
+components and virtual DOM. But React applications are Single Page Applications
+(SPA).That means the page does not reload — React only changes the component
+displayed.
+DOM means Document Object Model. When a browser loads an HTML page, it converts
+that HTML into a tree structure of objects. This structure is called DOM Tree.
+Virtual DOM - Virtual DOM is a lightweight copy of the real DOM stored in memory. When
+state changes, React creates a new virtual DOM, compares it with the previous one, and
+updates only the changed elements in the real DOM. This improves performance.
+Real DOM is the actual DOM that the browser uses to render the web page. Updating it
+directly is slow. Virtual DOM is a lightweight copy of the real DOM used by React. When
+state changes, React compares the new virtual DOM with the previous one and updates only
+the changed elements in the real DOM, which improves performance.
+JSX is a syntax used in React to write HTML inside JavaScript. Only One Parent
+Element
+In React there are mainly two types of components.
+Functional Components - A functional component is simply a JavaScript function that returns
+JSX.
+Class Components - Class components are created using ES6 classes.
+React lifecycle describes the different stages a component goes through during its life. There
+are three main phases: mounting, updating, and unmounting. Mounting happens when the
+component is created and added to the DOM, updating happens when props or state
+
+change and the component re-renders, and unmounting happens when the component is
+removed from the DOM.
+Props (short for properties) are used to pass data from a parent component to a child
+component. Props are read-only.
+Event handling in React allows components to respond to user actions like clicks, typing,
+and form submissions. Events are written in camelCase, such as onClick and onChange.
+We pass a function as the event handler, and when the event occurs, that function runs and
+can update the component state or perform other actions.
+In a controlled component, the input value is controlled by React state.
+In an uncontrolled component, the input value is controlled by the DOM, not React state.
+useEffect is a React hook used to perform side effects in functional components, such as
+API calls, It runs after the component renders. The dependency array controls when the
+effect runs.  an empty array runs it once on mount, while providing dependencies runs it
+when those values change.
+useRef is used to store a value that does not cause a component to re-render when it
+changes. It is also commonly used to directly access DOM elements. So useRef has two
+main uses: Access DOM elements (2) Store values that persist between renders without
+causing re-render
+const ref = useRef(initialValue)
+ref.current holds the value.
+One common use of useRef is interacting with DOM elements.
+2. Storing Values Without Re-render
+Sometimes we want to store a value but not trigger a re-render.
+useState:
+● changing value causes re-render
+useRef:
+● changing value does NOT cause re-render
+Example idea:
+useState → UI updates
+useRef → UI does not update
+
+Sometimes a component performs a heavy calculation during rendering.
+ Every time the component re-renders, that calculation runs again, even if the input data did
+not change. This can slow down the application.
+useMemo solves this problem by memorizing (caching) the result of a calculation.
+So the calculation runs only when its dependencies change.
+Basic syntax:
+const value = useMemo(() => {
+ // expensive calculation
+ return result;
+}, [dependencies]);
+If the dependencies do not change, React reuses the previous result instead of
+recalculating.
+In React, every time a component re-renders, all functions inside it are recreated.
+Normally this is fine. But sometimes it causes unnecessary re-renders in child
+components.
+So useCallback is used to memoize a function, meaning React keeps the same function
+reference unless dependencies change.
+Basic syntax:
+const memoizedFunction = useCallback(() => {
+ // function code
+}, [dependencies]);
+The function will only change if the dependencies change. This helps avoid unnecessary
+re-renders.
+useMemo:
+● memorizes values
+useCallback:
+● memorizes functions
+A custom hook Suppose we want to fetch users from an API. Without custom hook, every
+component would repeat the same logic.
+
+Prop drilling happens when we pass props through multiple components just to reach a
+deeply nested component. unnecessary props passing
+Without Context API we must pass props like this:
+React provides Context API to share data globally without passing props manually through
+every component.
+There are three steps.
+1. Create Context
+import { createContext } from "react";
+const UserContext = createContext();
+2. Provide Context
+function App() {
+const user = "Tinkal";
+
+return (
+<UserContext.Provider value={user}>
+<Parent />
+</UserContext.Provider>
+);
+}
+Now all components inside Provider can access the data.
+import { useContext } from "react";
+function GrandChild() {
+  const user = useContext(UserContext);
+  return <h1>{user}</h1>;
+}
+ useParams Hook Used to read URL parameters.
+React Router is a library used to handle routing in React applications. It allows navigation
+between different components without reloading the page.
+
+React.memo is a higher-order component used to optimize performance by preventing
+unnecessary re-rendering of a component. It compares the previous props with the new
+props, and if they are the same, React skips re-rendering the component
+React.memo
+ → memoizes component rendering
+useMemo
+ → memoizes calculated values
+useCallback
+ → memoizes functions
+Example idea:
+React.memo → component
+useMemo → value
+useCallback → function
+Reconciliation is the process React uses to update the DOM when the state or props
+change.
+When something changes in a component:
+1. React creates a new Virtual DOM
+
+2. React compares it with the previous Virtual DOM
+
+3. React finds the differences
+
+4. React updates only the changed parts in the real DOM
+This process is called Reconciliation. The diffing algorithm is the technique React uses to
+compare the old Virtual DOM with the new Virtual DOM.
+A Higher Order Component is a function that takes a component as input and returns
+a new component with additional functionality. It is used for reusing component logic
+like authentication, logging, or data fetching. HOC does not modify the original
+component. It wraps the component and returns a new enhanced component.
+Original Component  →  HOC wrap karega  →  New Enhanced Component
+UserProfile  →  withAuth(UserProfile)  →  ProtectedUserProfile
+An Error Boundary is a React component that catches JavaScript errors in its child
+components and shows a fallback UI instead of crashing the entire application.Error
+Boundaries are created using class components.
+
+If a component throws an error → Error Boundary catches it and displays a safe UI.
+Using Error Boundary
+Wrap components with it.
+<ErrorBoundary>
+ <Dashboard />
+</ErrorBoundary>
+Now if Dashboard crashes, React shows:
+Something went wrong error boundary code
+Instead of crashing the whole app.
+Error boundaries catch errors in:
+● child components
+● rendering
+● lifecycle methods
+But they do NOT catch errors in:
+● event handlers
+● async code
+● server-side rendering
+In a React app, when the application loads, the browser downloads one big JavaScript
+bundle.All components are bundled together.So when the user opens the site: Entire JS
+bundle downloads This makes the initial page load slower.
+Code splitting means splitting the bundle into smaller chunks so that only required
+code loads when needed.
+Home page loads
+     ↓
+Only Home code downloads
+     ↓
+User visits Dashboard
+     ↓
+Dashboard code downloads
+
+This improves initial load performance.
+Lazy Loading in React - React provides React.lazy() to load components only when they
+are needed.
+import React, { lazy } from "react";
+
+const Dashboard = lazy(() => import("./Dashboard"));
+Here the Dashboard component loads only when it is required.
+When using lazy loading, React needs a loading fallback UI while the component loads.
+User opens page
+     ↓
+Component starts loading
+     ↓
+"Loading..." shown
+     ↓
+Component loads
+Code splitting is the process of dividing a large bundle into smaller chunks, while lazy
+loading is a technique where those chunks are loaded only when they are needed. In
+React we usually implement lazy loading using React.lazy and Suspense.Suspense
+shows a loading UI while a lazy component is being loaded.
+import React, { Suspense, lazy } from "react";
+const Dashboard = lazy(() => import("./Dashboard"));
+function App() {
+  return (
+    <Suspense fallback={<h1>Loading...</h1>}>
+      <Dashboard />
+    </Suspense>
+  );
+}
+Redux is a state management library used to manage global state in an application. Redux
+helps multiple components share and manage the same data in a centralized place.
+Component
+   ↓
+Dispatch Action
+
+↓
+Reducer updates state
+   ↓
+Store updates
+   ↓
+Components re-render
+Redux has four main parts.
+The store is the central place where the application state is stored.
+An action is an object that describes what happened.Actions tell Redux what to do.
+A reducer is a function that updates the state based on the action.
+Dispatch sends the action to Redux.
+User clicks button
+       ↓
+Component dispatches action
+       ↓
+Action goes to reducer
+       ↓
+Reducer updates state
+       ↓
+Store saves new state
+       ↓
+React components re-render
+... (Spread Operator) The spread operator (...) takes all values from the

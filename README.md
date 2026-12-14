@@ -40,6 +40,17 @@ A collection of Python and JavaScript examples for learning fundamental data str
   - Finding the maximum value in a binary tree
   - Finding the left view of a binary tree
 
+## Study Notes
+
+The original PDFs are kept in the repository. Open these extracted text versions to read the notes in GitHub's source-file view:
+
+- [JavaScript and React](notes/javascript-and-react-notes.txt)
+- [TypeScript](notes/typescript-notes.txt)
+- [Next.js](notes/nextjs-notes.txt)
+- [Backend](notes/backend-notes.txt)
+- [DevOps and Cloud](notes/devops-and-cloud-notes.txt)
+- [Interview Questions and Scenarios](notes/interview-questions-and-scenarios.txt)
+
 ## Features
 
 - ✅ Comprehensive linked list operations and implementations

@@ -1,0 +1,156 @@
+Interview Questions And Scenarios
+Source: Q&N.pdf
+
+Customer calls phone number
+          |
+          v
+      Twilio Voice
+          |
+          | HTTP POST /voice
+          v
+     Express Backend
+          |
+          | Returns TwiML
+          v
+   Twilio Media Streams
+          |
+          | WebSocket connection
+          v
+     /media-stream
+          |
+          v
+    Node.js Backend
+          |
+          v
+      Gemini Live
+          |
+          | Needs relevant information?
+          v
+     searchKnowledge
+          |
+          v
+    Knowledge Retrieval
+          |
+          v
+      Gemini Live
+          |
+          | Generated audio
+          v
+    Node.js Backend
+          |
+          v
+   Twilio Media Streams
+          |
+          v
+    Customer hears reply
+Suppose a customer calls your Twilio phone number.
+Here is the end-to-end flow:
+Step 1: Twilio receives the call
+
+The customer dials the configured phone number. Twilio receives the incoming call and
+sends an HTTP request to your backend.
+Step 2: Express handles the /voice endpoint
+Your backend exposes a POST /voice endpoint.
+The documented flow includes:
+● Validating the Twilio request signature.
+● Checking the relevant agent configuration.
+● Returning TwiML instructions to connect the call to an audio stream.
+● Creating the application's call state through createCall.
+Why validate the signature? Because the endpoint should verify that the incoming webhook
+is genuinely from Twilio rather than blindly trusting arbitrary HTTP requests.
+Step 3: Twilio establishes the audio stream
+Your backend returns TwiML instructing Twilio to connect the call to your WebSocket
+endpoint.
+The WebSocket endpoint is:
+/media-stream
+At this point, Twilio can stream call audio to your backend.
+Step 4: The backend establishes the Gemini Live session
+Your backend connects to Gemini Live using the @google/genai SDK.
+The application manages the real-time AI session, including audio input, generated audio
+output, transcriptions, and tool calls.
+Step 5: The caller speaks
+Twilio sends audio events over the WebSocket connection.
+Your backend converts the audio into the format expected by Gemini Live and forwards it to
+the AI session.
+Step 6: Gemini generates a response
+Gemini Live processes the incoming audio and generates an audio response.
+If the AI needs information from the configured knowledge base, it can invoke the
+searchKnowledge tool. Your Node.js backend handles that tool call, searches the
+available knowledge, and sends the results back to Gemini.
+
+Step 7: The AI speaks to the caller
+Your backend converts Gemini's output audio into the format expected by Twilio and sends it
+back through the Media Streams connection.
+Twilio plays the audio to the caller.
+The conversation continues through the same real-time pipeline.
+1. Can you explain your AI Voice Agent project architecture?
+Answer:
+"My project was an AI-powered voice agent built using Node.js, Express.js, Twilio Voice,
+WebSockets, and Gemini Live API.
+Twilio handles incoming and outgoing phone calls. For an incoming call, Twilio sends a
+webhook request to our Express backend. The backend validates the request and returns
+TwiML instructions to establish a Media Streams connection.
+We then use WebSockets to exchange audio between Twilio and our Node.js backend. The
+backend connects to Gemini Live, converts audio into the required formats, and manages
+the real-time conversation.
+We also integrated a knowledge retrieval mechanism so the AI can retrieve relevant
+information when needed. MongoDB stores application data, including agent configurations,
+prompts, call records, and knowledge-related information."
+Even if the WebSocket connection is working correctly, the conversation can fail or sound
+distorted if the audio encoding, sample rate, or payload format is handled incorrectly.
+
+Direction Audio format
+Twilio → Backend μ-law, 8 kHz
+Backend → Gemini Live PCM, 16 kHz
+Gemini Live → Backend PCM, 24 kHz
+Backend → Twilio μ-law, 8 kHz
+We used WebSockets with Twilio Media Streams so audio could flow between Twilio and our
+backend throughout the call. Our backend could then forward audio to Gemini Live and
+return the generated audio to Twilio.
+Twilio handled the telephony layer. It received incoming calls, supported outgoing calls, and
+provided Media Streams for real-time audio communication.
+
+Our backend handled the application logic and integration with Gemini Live. Twilio was
+responsible for connecting the phone call and transporting the audio, while Gemini Live
+generated the AI conversation."
+Twilio and Gemini Live used different audio formats in our implementation. Twilio's Media
+Streams audio was μ-law at 8 kHz, while Gemini Live expected PCM audio at 16 kHz for
+input and returned PCM audio at 24 kHz for output.
+
+When you speak into a phone, you produce sound waves.
+For example, you say:
+"Hello, how can I help you?"
+Your voice travels through the air as continuous sound waves. But computers work with
+digital data, so your voice must be converted into a digital representation.
+This process is called analog-to-digital conversion.
+You speak
+    |
+    v
+Sound waves (analog)
+    |
+    v
+Microphone captures the sound
+    |
+    v
+Sound is converted into digital samples
+    |
+    v
+Audio data is transmitted to the computer
+In digital audio, Hz is commonly used to describe the sample rate: how many audio samples
+are taken per second.
+● 1 Hz = 1 sample per second.
+● 1,000 Hz = 1,000 samples per second.
+● 1 kHz = 1,000 Hz = 1,000 samples per second.
+A webhook allows one system to notify another system about an event through an HTTP
+request. In our AI Voice Agent project, Twilio sends an HTTP webhook request to our
+Express backend when a customer calls the configured phone number. Our backend
+validates the request, checks the agent configuration, and returns TwiML instructions to
+connect the call to our Media Streams endpoint.
+
+—------------------------------------------------------------------------------------------------------------------------
+
+MedConcerns
+
+A Progressive Web App (PWA) uses web technologies to provide an app-like experience.
+Depending on its implementation, it can support installation, offline loading, and caching of
+resources.

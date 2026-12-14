@@ -1,0 +1,220 @@
+Typescript Notes
+Source: TypeScript.docx.pdf
+
+TypeScript is a superset of JavaScript developed by Microsoft. We can define types for variables,
+functions, and objects, which helps catch errors during development. TypeScript code does not run
+directly in the browser.First it is compiled (transpiled) into JavaScript, and then the JavaScript runs
+in the browser or in environments like Node.js. • improves code readability • better maintainability
+for large projects
+Now there are two main types of typing systems.
+Dynamic Typing (JavaScript) - JavaScript is a dynamically typed language. This means the type of a
+variable is decided at runtime, and it can change.
+let value = "Hello";
+value = 100;
+value = true; JavaScript allows this.
+Static Typing (TypeScript) - TypeScript is a statically typed language. Here we define the type when we create
+the variable.
+let value: string = "Hello";
+value = 100; This will give an error during development.
+Tuple is a fixed-length array where each position has a specific type. let user: [string, number] = ["Tinkal", 25];
+Type inference means TypeScript automatically understands the type of a variable based on
+the value assigned to it.
+Example
+let age = 25;
+Here we did not write : number, but TypeScript automatically understands:
+age: number
+So if you try:
+age = "hello";
+TypeScript will give an error, because it already inferred that age is a number.
+Union Types A union type allows a variable to store multiple possible types.
+let id: string | number;
+
+id = 101;
+
+id = "A102";
+number OR string
+Both are valid.
+In TypeScript, an interface is used to define the structure of an object.
+Basic Example
+interface User {
+ name: string;
+ age: number;
+}
+Now if we create an object:
+let user: User = {
+ name: "Tinkal",
+ age: 25
+};
+This is correct because it follows the interface structure.
+If structure is wrong
+let user: User = {
+ name: "Tinkal"
+};
+TypeScript will give an error, because age is missing.
+Then we make it optional using ?.
+interface User {
+ name: string;
+ age: number;
+ email?: string;
+}
+Type vs Interface
+
+In TypeScript, both type and interface are used to define custom types.
+ But they have slightly different purposes.Both are used to describe the structure of data, but
+interfaces are mainly for objects, while types are more flexible.
+Interface Example
+interface User {
+ name: string;
+ age: number;
+}
+Usage:
+let user: User = {
+ name: "Tinkal",
+ age: 25
+};
+
+Type Example
+type User = {
+ name: string;
+ age: number;
+};
+Usage is exactly the same:
+let user: User = {
+ name: "Tinkal",
+ age: 25
+};
+So at first they look the same.
+
+Main Difference
+1. Interface (mainly for objects)
+Interfaces are mostly used to define object structures.
+
+They also support extension (inheritance).
+Example:
+interface Person {
+ name: string;
+}
+
+interface Employee extends Person {
+ salary: number;
+}
+2. Type (more flexible)
+Types can represent many kinds of data, not just objects.
+Example:
+Union type:
+type ID = string | number;
+Tuple:
+type User = [string, number];
+Intersection:
+type A = { name: string };
+type B = { age: number };
+
+type Person = A & B;
+Interfaces cannot easily do these.
+Use interface when:
+describing object structure
+API response
+React props
+Use type when:
+union types
+
+tuples
+advanced type combinations
+Both type and interface are used to define custom types in TypeScript. Interfaces are mainly
+used to describe the structure of objects and support inheritance. Types are more flexible and
+can represent unions, intersections, tuples, and primitive types. In practice, interfaces are
+commonly used for object structures, while types are used for more complex type
+compositions.
+In TypeScript, enum is used to store a fixed set of values with names. Enum is used when a variable
+can only have a few specific values.
+In TypeScript, sometimes we don’t know the type of a value. For that we use any or unknown.
+But they behave very differently. any means TypeScript stops checking the type. any allows any
+type of value and disables type safety.
+let data: any = "Hello";
+data = 10;
+data = true;
+data = {};
+All of this is allowed.
+Even this will not give an error: So any is unsafe.
+unknown also means we don’t know the type yet, but it is type-safe.
+let value: unknown = "Hello";
+Now if you try:
+console.log(value.length);
+TypeScript will give an error.
+Because before using it, you must check the type.
+Correct way:
+let value: unknown = "Hello";
+
+if (typeof value === "string") {
+ console.log(value.length);
+
+}
+Now it works because we checked the type.
+The any type disables type checking and allows any value, which can make the code unsafe.
+The unknown type is safer because it requires type checking before the value can be used.
+Therefore, unknown is preferred when the type of a value is not known.
+Generics allow a function to work with multiple types without losing type information.
+function getValue(value: any) {
+ return value;
+}
+Usage:
+getValue(10);
+getValue("Hello");
+This works, but we used any, so TypeScript loses type safety.
+
+Solution: Generics
+We use a type parameter.
+Example:
+function getValue<T>(value: T): T {
+ return value;
+}
+Here T means Type.
+Now usage:
+getValue<number>(10);
+getValue<string>("Hello");
+TypeScript now knows:
+10 → number
+
+"Hello" → string
+So the type is preserved.
+Generics in TypeScript allow us to create reusable components or functions that can work with
+different data types while maintaining type safety. Instead of using any, generics use a type
+parameter that is determined when the function is called.
+Type assertion tells the TypeScript compiler to treat a value as a specific type.
+let value: unknown = "Hello TypeScript";
+let strLength = (value as string).length;
+Here we told TypeScript:
+treat value as string
+Now it works.
+There are two ways to write type assertion.
+First way (most common):
+(value as string)
+Second way:
+<string>value
+Optional and Readonly Properties
+In TypeScript, when defining object structures (usually with interfaces), we sometimes want:
+● some properties optional
+
+● some properties not changeable
+
+For that we use optional (?) and readonly.
+Sometimes an object property may or may not exist.
+In that case we mark it optional using ?.
+2. Readonly Properties
+Sometimes we want a property that cannot be changed after it is created.
+
+For that we use readonly.
+Example:
+interface User {
+ readonly id: number;
+ name: string;
+}
+Create object:
+let user: User = {
+ id: 1,
+ name: "Tinkal"
+};
+If you try to change it:
+user.id = 2;
+TypeScript will give an error.
+Because id is readonly.

@@ -1,0 +1,1318 @@
+Backend Notes
+Source: Backend.docx.pdf
+
+Node.js is a runtime environment that allows us to run JavaScript on the server. Node.js allows you to
+run JavaScript outside the browser.Normally, JavaScript runs only in the browser Node.js lets us run
+JavaScript outside the browser, on the server It is used to build backend applications like APIs,
+servers, and real-time apps.
+✅ "type": "commonjs"
+👉 Isse Node.js tumhare .js files ko CommonJS syntax (require, module.exports) ke roop mein
+samjhta hai.
+✅ "type": "module"
+👉 Isse Node.js tumhare .js files ko ES Module syntax (import, export) ke roop mein samjhta hai.
+
+Express.js is a lightweight and flexible framework built on top of Node.js that helps us create web
+servers and APIs easily. It helps us handle HTTP requests, manage routes, and use middleware to
+process requests before sending a response. Middleware is a function that runs between the request
+and response. It is used for tasks like authentication, logging, and data processing.
+Routing ka matlab hota hai URL ke according request ko handle karna.
+Jaise user kisi specific path pe request bhejta hai (/home, /about), toh server us route ke liye proper
+response bhejta hai.
+Dynamic routing ka matlab hai route ke path me variable ya dynamic value ka use karna.
+Jaise ek hi route multiple users/products/posts ke liye kaam kare — bas URL ka part change hota hai.
+Dynamic routing wo hoti hai jisme URL ka kuch part dynamic hota hai, yani change ho sakta hai.
+Jaise user/:id — yahan :id ek variable hai jo har request ke liye alag ho sakta hai.
+Express.js me middleware ka use hota hai authentication, logging, error handling, ya JSON parsing
+jaise kaam ke liye.
+Har middleware req, res ko access karta hai, aur next() ke through aage badhta hai.
+Mongoose is a JavaScript object-oriented programming library that creates a connection between
+MongoDB and the Node.js JavaScript runtime environment. It provides a straightforward,
+schema-based solution to model application data.
+Schema ek blueprint hota hai jo batata hai ki database me kaunsa data aayega, uska type kya hoga,
+aur wo kaise behave karega.
+Mongoose me hum schema use karke define karte hain ki ek document me kaunse fields honge aur
+unka structure kya hoga.
+Model ek Mongoose object hota hai jo schema ke base par banta hai, aur isse hum MongoDB me
+data create, read, update, delete (CRUD) karte hain.
+Yaani schema sirf structure batata hai, lekin model se actual database operations hote hain.
+Authentication ka matlab hota hai user ki identity verify karna—jaise login system mein check karna
+ki user ka email/username aur password sahi hai ya nahi. Agar sahi hua, toh user ko access milta hai
+protected routes ya features ka.
+
+Authentication is the process of verifying a user's identity, usually by checking credentials like a
+username and password. It ensures that only authorized users can access the system or specific
+resources."
+Authorization ka matlab hota hai:
+ "User ko kya access milna chahiye aur kya nahi, ye decide karna."
+Ye authentication ke baad hota hai.
+Example: Login ke baad sirf admin ko hi "delete" ka option dikhana.
+One-liner trick yaad rakhne ke liye:
+ “Authentication bataata hai tum ho kaun, Authorization bataata hai tum kar kya sakte ho.”
+bcrypt ek hashing library hai jo passwords ko securely encrypt karne ke kaam aati hai.
+Yeh plain-text password ko hash banakar store karta hai, taaki agar database leak ho jaye to actual
+password kisi ko na mile.
+How it works:
+● Hashing: bcrypt.hash(password, saltRounds)
+● Comparing: bcrypt.compare(enteredPassword, hashedPassword)
+JWT (JSON Web Token) is a method used for authentication and authorization in web applications. It
+allows the server to verify the user without storing session data.When a user logs in, the server generates
+a token and sends it to the client. The client stores this token (usually in localStorage or cookies) and
+sends it with every request. The server verifies the token and allows access to protected routes.
+● API Definition:
+● API ek interface hai jo do software applications ko ek dusre se interact karne ka
+tareeka deta hai. Isme defined rules hote hain jo ek program ko doosre program se
+data ya services ko request karne aur receive karne ka tarika batate hain.
+● API ek software component ko doosre software component ke saath connect karne ka
+kaam karta hai.
+● API ek set of rules hai jisse do software systems ek dusre ke saath data exchange kar
+sakte hain.
+●
+● 1. What is Axios?
+● Answer:
+Axios ek promise-based HTTP client hai jo browser aur Node.js dono me use ho
+sakta hai. Yeh API se data fetch karne (GET), bhejne (POST), update (PUT), delete
+(DELETE) karne ke liye use hota hai.
+Multer is an Express middleware used to handle multipart/form-data for file uploads.
+multer store files diskStorage, memoryStorage
+Nodemailer is used in Node.js to send emails. port: 587,
+const nodemailer = require("nodemailer");
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+
+user: "yourmail@gmail.com",
+    pass: "yourpassword"
+  }
+});
+
+const mailOptions = {
+  from: "yourmail@gmail.com",
+  to: "test@gmail.com",
+  subject: "Test Mail",
+  text: "Hello from Node.js"
+};
+transporter.sendMail(mailOptions, function(err, info){
+  if(err){
+    console.log(err);
+  }else{
+    console.log("Email sent");
+  }
+});
+
+built-in modules are modules that already come with Node.js.You do not need to install them.
+File System module const fs = require("fs");
+const http = require("http"); const path = require("path");
+In Node.js, the File System module (fs) is used to work with files and folders.  fs.readFile
+fs.writeFile fs.unlink Deleting a File
+In Node.js, the HTTP module is used to create a web server.
+const express = require("express");
+const mongoose = require("mongoose");
+require("dotenv").config();
+const app = express();
+app.use(express.json());
+
+mongoose.connect(process.env.MONGO_URI)
+.then(() => console.log("MongoDB Connected"))
+.catch(err => console.log(err));
+app.get("/", (req, res) => {
+  res.send("API running");
+});
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
+});
+
+In Node.js, streams are used to handle large data step-by-step instead of loading everything at
+once.
+Why Streams are needed
+Imagine a 1 GB video file.
+Two ways to handle it:
+Without streams
+Load entire 1GB file into memory
+Then send it
+This uses a lot of memory.
+With streams
+Send small pieces of the file
+Piece by piece
+This is faster and memory efficient.
+In Node.js there are four types. 1. Readable Stream Used to read data. 2. Writable Stream
+Used to write data. 3. Duplex Stream Can read and write. 4. Transform Stream
+Modifies data while streaming. fs.createReadStream
+
+In Node.js, a buffer is a temporary storage area used to handle binary data. Computers store data
+in binary form (0 and 1). When Node.js works with things like: files videos images network data the
+data comes in binary format. Buffers help Node.js store and process that binary data.
+const buffer = Buffer.from("Hello");
+console.log(buffer);
+Output will show the binary representation of the text.
+In Node.js, error handling means managing errors so the application does not crash and we can
+respond properly. When something goes wrong → handle the error safely
+CORS = Cross-Origin Resource Sharing.
+Browsers block requests if the frontend and backend run on different origins.
+const cors = require("cors");
+app.use(cors()); CORS allows a server to accept requests from different domains.
+Sometimes attackers send thousands of requests per second. DDoS attack To prevent this we use
+rate limiting. npm install express-rate-limit
+const rateLimit = require("express-rate-limit");
+const limiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 100
+});
+app.use(limiter); Only 100 requests allowed in 15 minutes
+PM2 (process manager) - run Node.js apps in production pm2 start server.js
+An access token is the token used to access protected resources.  Access token = short lifetime
+Usually expires in:
+15 minutes
+30 minutes
+1 hour
+A refresh token is used to get a new access token when the old one expires.
+Flow:
+Login
+→ access token created
+
+→ refresh token created
+Later:
+Access token expired
+→ client sends refresh token
+→ server verifies it
+→ new access token issued
+Typical lifetimes:
+Access token → short (minutes)
+Refresh token → long (days/weeks)
+This improves security and user experience.
+
+A cookie is a small piece of data stored in the browser by a website.
+Server → sends cookie
+Browser → stores cookie
+Browser → sends cookie back with every request
+Cookies help the server remember the user.
+Cookies are commonly used for: login sessions authentication remembering user preferences, tracking
+users
+Login to website
+→ server sends cookie
+→ browser stores cookie
+→ next requests include cookie
+→ server knows who you are
+Node.jsRuntime environment. V8JavaScript engine used by Node.js. V8 is
+Google's JavaScript engine.
+process.nextTick() is a specialized Node.js
+mechanism,process.nextTick() schedules a callback to run after the
+current synchronous operation completes, before Node.js continues to the next
+event-loop phase. It has higher priority than normal Promise microtasks in
+Node.js,
+
+async/await is syntax built on top of Promises that makes asynchronous code easier to read and
+maintain.An async function always returns a Promise. When we use await, the current async
+function pauses until the Promise settles, but it does not block the entire Node.js event loop.While
+that Promise is pending, Node.js can continue handling other requests and asynchronous operations.
+Once the Promise is fulfilled or rejected, the async function continues execution.
+
+MongoDB aur Mongoose me .select() ka use hota hai to control kaunse fields chahiye aur
+kaunse nahi:
+
+.select("name email") sirf name aur email field chahiye
+.select("-password") sab kuch chahiye, bas password ko hata do
+
+Aggregation ek tarika hai jisme hum documents ko filter, group, sort, ya transform karke final output
+nikalte hain – jaise SQL me GROUP BY, JOIN, ya SUM() lagate ho, waise hi.Aggregation MongoDB
+me ek aisa powerful framework hai jo multiple documents ka processing karta hai aur ek summarized
+output deta hai.
+It works using an aggregation pipeline, where each stage processes the data and passes it to the next
+stage.
+$match → filter data (like WHERE)
+$group → group data (like GROUP BY)
+$sort → sort data
+$project → select/modify fields
+$lookup → join collections
+MongoDB is a NoSQL database used to store data in document format (JSON-like).
+SQL databases store data in tables.
+NoSQL databases like MongoDB store data in documents (JSON-like objects).
+SQL databases have a fixed schema, meaning the structure of the table must be defined before
+inserting data and every row follows the same structure. NoSQL databases have a flexible or
+schema-less structure, so documents in the same collection can have different fields.
+SQL databases generally scale vertically by increasing the power of a single server.NoSQL databases
+like MongoDB are designed for horizontal scaling, meaning data can be distributed across multiple
+servers easily.
+
+MongoDB has three main levels. A database is a container for collections. A collection is a group of
+documents. A document is a single record. Every MongoDB document has a unique field.
+MongoDB actually stores data as BSON. BSON = Binary JSON. It is similar to JSON but supports
+more data types. string number date boolean array object
+insertOne()
+Insert a single document.
+db.users.insertOne({
+  name: "Tinkal",
+  age: 25,
+  city: "Delhi"
+})
+db.users.insertMany([
+  { name: "Amit", age: 22 },
+  { name: "Rahul", age: 28 }
+])
+Read (Find Data) db.users.find()  and for one db.users.findOne({ name: "Tinkal" })
+db.users.updateOne(
+  { name: "Tinkal" },
+  { $set: { age: 26 } }
+)
+ Find document where name = Tinkal
+Update age to 26
+db.users.updateMany(
+  { city: "Delhi" },
+  { $set: { country: "India" } }
+) Updates multiple documents.
+db.users.deleteOne({ name: "Tinkal" }) db.users.deleteMany({ city: "Delhi" })
+Query operators allow you to filter documents using conditions like greater than, less than, multiple
+values, etc.
+$gt (Greater Than) db.users.find({ age: { $gt: 25 } })
+
+$lt (Less Than) db.users.find({ age: { $lt: 30 } })
+$gte (Greater Than or Equal) db.users.find({ age: { $gte: 25 } })
+$in (Match Any Value) db.users.find({ age: { $in: [22, 25, 28] } })
+$or (Multiple Conditions)
+db.users.find({
+  $or: [
+    { age: 25 },
+    { city: "Delhi" }
+  ]
+})
+$and age = 25 AND city = Delhi
+Projection in MongoDB is used to select specific fields from documents when querying data. It
+helps return only the required fields instead of the entire document, which improves
+performance.
+db.users.find({}, { name: 1, age: 1 }) Return only name and age
+db.users.find({}, { email: 0 }) Return all fields except email
+An index helps MongoDB find data quickly without scanning the entire collection. Imagine a
+collection with 1 million documents.
+If you search:
+db.users.find({ email: "tinkal@gmail.com" })
+Without an index, MongoDB must:
+check every document one by one
+This is called a collection scan, and it is slow.
+With an index:
+MongoDB directly jumps to the correct document
+db.users.createIndex({ email: 1 }) Create an index on the email field Now queries using email will
+be faster.
+Index Types Single Field Index 2. Compound Index Index on multiple fields. 3. Unique
+Index Prevents duplicate values. db.users.createIndex({ email: 1 }, { unique: true }) Now two
+users cannot have the same email.
+
+Aggregation is used to process and analyze data in multiple steps. Aggregation = process data
+step-by-step MongoDB uses something called an Aggregation Pipeline. Each step is called a stage.
+Data
+ ↓
+Match (filter)
+ ↓
+Group (calculate)
+ ↓
+Sort
+ ↓
+Result
+db.collection.aggregate([
+  { stage1 },
+  { stage2 },
+  { stage3 }
+])
+$match (Filter Data)
+Works like find().
+Example:
+db.users.aggregate([
+ { $match: { age: { $gt: 25 } } }
+])
+Meaning:
+Return users with age greater than 25
+$group (Group Data)
+Used for calculations like sum, average, count.
+Example:
+
+db.orders.aggregate([
+ {
+   $group: {
+     _id: "$userId",
+     totalAmount: { $sum: "$amount" }
+   }
+ }
+])
+Meaning:
+Group orders by user
+Calculate total amount
+$project (Select Fields)
+Used to shape the result.
+Example:
+db.users.aggregate([
+ {
+   $project: {
+     name: 1,
+     age: 1
+   }
+ }
+])
+Similar to projection.
+4. $sort
+Sort results.
+Example:
+db.users.aggregate([
+
+{ $sort: { age: -1 } }
+])
+Meaning:
+Sort by age descending
+5. $limit
+Limit number of results.
+Example:
+db.users.aggregate([
+ { $limit: 5 }
+])
+Meaning:
+Return only 5 documents
+In MongoDB, $lookup is used to join data from two collections.
+$lookup
+from → second collection
+localField → current collection field
+foreignField → other collection field
+as → result field
+users collection
+{
+ "_id": 1,
+ "name": "Tinkal",
+ "userType": "new"
+}
+orders collection
+{
+ "_id": 101,
+
+"userId": 1,
+ "product": "Laptop"
+}
+You want only the user name and the orders of that user.
+Step 1 — Join users with orders using $lookup
+db.users.aggregate([
+ {
+   $lookup: {
+     from: "orders",
+     localField: "_id",
+     foreignField: "userId",
+     as: "orders"
+   }
+ }
+])
+This joins the collections.
+Result will look like:
+{
+ "_id": 1,
+ "name": "Tinkal",
+ "userType": "new",
+ "orders": [
+   {
+     "_id": 101,
+     "userId": 1,
+     "product": "Laptop"
+   }
+ ]
+
+}
+But you said you only want the name and orders.
+Step 2 — Use $project to select only needed fields
+db.users.aggregate([
+ {
+   $lookup: {
+     from: "orders",
+     localField: "_id",
+     foreignField: "userId",
+     as: "orders"
+   }
+ },
+ {
+   $project: {
+     name: 1,
+     orders: 1,
+     _id: 0
+   }
+ }
+])
+
+{
+ "name": "Tinkal",
+ "orders": [
+   {
+     "_id": 101,
+     "userId": 1,
+     "product": "Laptop"
+
+}
+ ]
+}
+localField The field in the current collection used for matching. localField: "_id" Use the _id field
+from the users collection
+foreignField  The field in the other collection that will match with localField. foreignField:
+"userId" Match it with userId in the orders collection
+as
+Meaning:
+ The name of the new field where the joined data will be stored.
+Regex in MongoDB is used to perform pattern-based searches within string fields. It allows matching
+text using regular expressions, such as searching for values that start with, end with, or contain a
+specific pattern. In MongoDB, regex (regular expression) is used to search text patterns inside
+fields.
+db.users.find().sort({ age: 1 }) 1 = ascending order db.users.find().sort({ age: -1 }) -1 = descending
+order
+In MongoDB, pagination is used to load data in small chunks instead of returning everything at
+once. limit() tells MongoDB how many documents to return. db.users.find().limit(5)
+skip() tells MongoDB how many documents to ignore. db.users.find().skip(5) Skip first 5
+documents
+db.users.find().skip(0).limit(5) First 5 documents
+In MongoDB, countDocuments() is used to count how many documents match a condition in
+a collection. db.users.countDocuments()  db.users.countDocuments({ age: 25 })
+In MongoDB, query optimization means making database queries faster and more efficient.
+1. Use Indexes  2. Return Only Needed Fields
+Use projection to avoid sending unnecessary data.
+Example:
+db.users.find({}, { name: 1, email: 1 })
+This returns only name and email.
+Less data → faster queries.
+3. Limit Results
+Use limit() to avoid returning too many documents.
+
+When using Mongoose with MongoDB, populate() is used to automatically replace referenced
+IDs with the actual documents.
+Suppose we have two collections.
+Users collection
+{
+ "_id": "1",
+ "name": "Tinkal"
+}
+Posts collection
+{
+ "_id": "101",
+ "title": "MongoDB Tutorial",
+ "user": "1"
+}
+Here:
+user → reference to user document
+Mongoose Schema Example
+User schema:
+const userSchema = new mongoose.Schema({
+ name: String
+});
+Post schema:
+const postSchema = new mongoose.Schema({
+ title: String,
+ user: {
+   type: mongoose.Schema.Types.ObjectId,
+   ref: "User"
+ }
+
+});
+Important part:
+ref: "User"
+This tells Mongoose the reference collection.
+const posts = await Post.find().populate("user");
+Now Mongoose automatically fetches the user document.
+{
+  "title": "MongoDB Tutorial",
+  "user": {
+    "_id": "64a2c91",
+    "name": "Tinkal"
+  }
+}
+Populate Specific Fields
+You can choose specific fields.
+Example:
+Post.find().populate("user", "name");
+Result:
+"user": {
+ "name": "Tinkal"
+}
+Post.find().populate("user", "name email");
+const posts = await Post.find()
+  .populate("user", "name email")
+  .populate("city", "name");
+{
+  "title": "MongoDB Tutorial",
+  "user": {
+
+"name": "Tinkal",
+    "email": "tinkal@gmail.com"
+  },
+  "city": {
+    "name": "Delhi"
+  }
+}
+Normalization stores related data in separate collections and links them using references to avoid
+duplication. Denormalization embeds related data inside the same document to improve read
+performance
+1. Normalization (store data separately)
+Idea: keep related entities in different collections and link them by IDs.
+Example: Users and Cities
+cities collection
+{
+ "_id": 1,
+ "name": "Delhi"
+}
+users collection
+{
+ "_id": 101,
+ "name": "Tinkal",
+ "city": 1
+}
+Here city is a reference to the cities document.
+How you read the full data:
+● MongoDB: use $lookup
+
+● Mongoose: use populate()
+
+Pros
+● No duplicate city data
+
+● Updating a city name happens in one place
+
+● Better data consistency
+
+Cons
+● You may need joins ($lookup / populate)
+
+● Queries can be a bit slower if you join frequently
+
+
+2. Denormalization (embed data together)
+Idea: store related data inside the same document.
+Example: Users with embedded city
+{
+ "_id": 101,
+ "name": "Tinkal",
+ "city": {
+   "name": "Delhi"
+ }
+}
+Everything needed is inside one document.
+Pros
+● Very fast reads (no join needed)
+
+● Simpler queries
+
+Cons
+● Data duplication (city repeated in many users)
+
+● If “Delhi” changes to something else, you must update many documents
+
+Learn these five methods carefully.
+Method Purpose
+socket.emit() Send an event
+socket.on() Listen for an event
+io.emit() Broadcast to all connected clients
+socket.broadcast.emi
+t()
+Send to everyone except sender
+io.to(room).emit() Send to clients in a room
+// Single client/sender ko response bhejne ke liye:
+socket.emit("notification", "Your message was sent");
+
+// Sender samet sabhi connected users ko event broadcast karne ke liye:
+io.emit("notification", "New message");
+
+// Current user/sender ko chhodkar baki sabhi ko message bhejne ke liye:
+socket.broadcast.emit("notification", "Someone joined");
+
+// Kisi specific room ke andar sabhi clients ko notification bhejne ke liye:
+io.to("room-123").emit("notification", "Room update");
+What is WebSocket? A protocol that enables persistent, full-duplex
+communication between client and server over a TCP connection.
+What happens during a WebSocket handshake? The client sends an HTTP
+Upgrade request, and the server responds with 101 Switching
+Protocols if accepted.
+const rahulId = "user101";
+const priyaId = "user202";
+
+const conversationId = "chat501";
+Because a user may have many chats:
+Rahul
+  |
+  |--- Priya  → conversation_501
+  |
+  |--- Aman   → conversation_502
+  |
+  |--- Neha   → conversation_503
+Each private conversation has its own identity
+3. Server ko kaise pata chalta hai ki kaunsa user connected hai?
+Yeh pehla main concept hai samjhne ke liye.
+Jab Rahul React app open karta hai, toh Socket.IO ek naya connection establish karta hai.
+io.on("connection", (socket) => {
+  console.log(socket.id);
+});
+Maano Rahul ka connection ID yeh hai:
+socket.id = abc123
+Aur Priya ka connection ID yeh hai:
+socket.id = xyz789
+Do alag-alag connections
+Rahul
+socket.id
+abc123
+Priya
+
+socket.id
+xyz789
+Har connected browser socket ka apna unique connection ID hota hai.
+Important point:
+● userId se application user ki pehchan hoti hai.
+● socket.id se ek active live socket connection identify hota hai.
+Ek single user ke multiple socket IDs ho sakte hain agar wo app ko alag-alag tabs ya devices me open
+kare.
+Isliye humein socket ko authenticate karke use original user ID ke sath map karna hota hai.
+
+4. Rooms ka use karke direct messaging implementation
+Personal messages ke liye hum Socket.IO me room concept ka use karte hain.
+Socho Rahul aur Priya jab apni chat open karte hain,
+toh backend un dono sockets ko iss room me join karwa deta hai:
+conversation_chat501
+One-to-One Private Chat Room
+conversation_chat501
+Isme sirf Rahul aur Priya hi valid users hain.
+Rahul
+Room me added hai
+Priya
+Room me added hai
+Jaise hi Rahul koi text bhejega, server yeh method call karega:
+io.to("conversation_chat501").emit("message:new", message);
+Isse broadcasted event room ke har active user ko mil jayega.
+Isi tarah same content Rahul aur Priya dono ke client screen par show hota hai.
+
+JavaScript
+Suppose Rahul sends a message while Priya is offline.
+Socket.IO cannot deliver a live event to a disconnected browser.
+That's why MongoDB is necessary.
+When Priya opens the chat again:
+GET /api/messages/chat501
+1. How do we know a user is online?
+Socket.IO gives us two important events:
+Event Meaning
+connecti
+on
+A client connected to the
+server
+disconne
+ct
+A client disconnected from
+the server
+For now, we'll use the Socket ID as the user's identity.
+
+const express = require("express");
+const http = require("http");
+const cors = require("cors");
+const { Server } = require("socket.io");
+
+const app = express();
+
+app.use(cors());
+
+const server = http.createServer(app);
+
+const io = new Server(server, {
+  cors: {
+    origin: "http://localhost:5173",
+    methods: ["GET", "POST"],
+  },
+});
+
+// Store currently connected users
+const onlineUsers = new Set();
+
+io.on("connection", (socket) => {
+  console.log("User connected:", socket.id);
+
+  // Mark user online
+  onlineUsers.add(socket.id);
+
+  console.log("Online users:", [...onlineUsers]);
+
+  socket.on("disconnect", () => {
+    console.log("User disconnected:", socket.id);
+
+    // Mark user offline
+    onlineUsers.delete(socket.id);
+
+    console.log("Online users:", [...onlineUsers]);
+  });
+
+JavaScript
+});
+
+server.listen(5000, () => {
+  console.log("Server running on port 5000");
+});
+Socket.IO automatically generates a unique socket.id when a client
+connects.
+
+import { useEffect } from "react";
+import { io } from "socket.io-client";
+
+function App() {
+  useEffect(() => {
+    const socket = io("http://localhost:5000");
+
+    socket.on("connect", () => {
+      console.log("Socket ID:", socket.id);
+    });
+
+    return () => socket.disconnect();
+  }, []);
+
+  return <h1>Socket Practice</h1>;
+}
+
+export default App;
+
+Node.js backend
+io.on("connection", (socket) => {
+  console.log("Connected socket:", socket.id);
+});
+We'll build it step by step:
+1. Create a room.
+2. Add users to that room.
+3. Send a message to everyone in the room.
+4. Make sure users outside the room don't receive the message.
+First, understand one important concept:
+A Socket.IO room is a server-side grouping of socket connections.
+You don't need to create a room in MongoDB just to use it for live
+messaging.
+1-on-1 Personal Messaging
+Rahul Amit ke sath ek naya conversation launch karta hai.
+Conversation 101 Structure
+Direct chat concept
+Rahul user
+Amit user
+Members array:
+["rahul123", "amit456"]
+Group Communication
+Rahul conversation initiate karke Amit aur Priya ko setup me connect karta hai.
+Conversation 202 Structure
+Group Messaging Model
+Rahul participant
+Amit participant
+
+Priya participant
+Members list:
+["rahul123", "amit456", "priya789"]
+Dono actual me conversations hi hain. Group chats ke liye alag database collection design karne ki
+zarurat nahi hai.
+2. MongoDB me Isko Setup Kaise Karein
+Hum baseline 3 collections use kar sakte hain:
+Users collection
+{
+  _id: "rahul123",
+  name: "Rahul"
+}
+Conversations collection
+{
+  _id: "conversation101",
+  participants: [
+    "rahul123",
+    "amit456"
+  ],
+  isGroup: false,
+  name: null
+}
+Group Document Schema Example:
+{
+  _id: "conversation202",
+  participants: [
+    "rahul123",
+
+"amit456",
+    "priya789"
+  ],
+  isGroup: true,
+  name: "Office Team"
+}
+Messages collection
+{
+  _id: "message001",
+  conversationId: "conversation202",
+  senderId: "rahul123",
+  text: "Hello everyone!"
+}
+Main Data Mapping Tricks:
+● Single conversation multiple members ko host karti hai.
+● Ek conversation ke andar Multiple messages hotay hain.
+● Har text record specific conversation se mapped hota hai.
+● Har message record ka distinct sender authorization hota hai.
+Mongoose layer par, participants aur senderId, User model ke ObjectId references hote hain.
+3. Socket.IO Rooms Ka Implementation Kaise Hoga?
+Is point par clear understanding hona zaroori hai.
+MongoDB Data Store: Persistent chat payload history ko store karne ke liye hai.
+Socket.IO Room: Real-time instant messaging distribution channel hai.
+Database example look-up:
+{
+  _id: "conversation202",
+  participants: ["rahul123", "amit456", "priya789"],
+  isGroup: true
+
+}
+Jaise hi Rahul chat viewport open karega, React frontend server room connection emit karega.
+Backend authorization verify karne ke baad middleware logic call karega:
+socket.join("conversation202");
+Amit ke room entry point par execute hoga:
+socket.join("conversation202");
+Aab dono sockets same isolated room ka part hain.
+Socket & Database Synchronization Flow
+MongoDB Database Collection
+conversation202
+● User Rahul mapping
+● User Amit mapping
+● User Priya mapping
+Active clients live socket tunnel connect karte hain:
+Socket.IO Room Identifier: conversation202
+Rahul client socket
+Amit client socket
+Priya application stream me connect karke room subscriber ban sakti hai.
+Key Concept: MongoDB me schema entry banana automatically Socket.IO channel allocate nahi
+karta. Users ki real-time request aane par room allocation dynamic hota hai.
+4. Message Handling Standard Implementation
+Chahe direct 1-to-1 conversation ho ya multi-user group chat, client event Payload trigger karta hai:
+socket.emit("send-message", {
+  conversationId: "conversation202",
+  text: "Hello everyone!"
+});
+Backend Execution Pipeline:
+
+1. Authenticated socket session se sender verify karo.
+2. Check karo ki user chat conversation me included hai ya nahi.
+3. Document database me item insert karo.
+4. Mapped target room ke active clients ko event fire karo.
+io.to(conversationId).emit("new-message", savedMessage);
+One-to-one conversation ke room context me 2 connected sockets rahenge.
+Group configuration ke andar multiples active client sockets host honge.
+Both messaging paths identical backend logic consume karte hain.
+5. Creation Step-by-Step Overview
+Jab user "New Group" interface trigger karke members add karega,
+Server level par Mongoose schema se document generate hoga:
+const conversation = await Conversation.create({
+  participants: [
+    "rahul123",
+    "amit456",
+    "priya789"
+  ],
+  isGroup: true,
+  name: "Office Team",
+  createdBy: "rahul123"
+});
+Yeh database entry persistent group record banati hai.
+Iske baad jab users app component open karenge, tab wo Socket.IO room ke listeners setup karenge.
+Group me user add karna: Mongoose me conversation document ke participants list me us
+naye user ki ObjectId pushing logic handle karna.
+Group se user remove karna: MongoDB document me conversation record ke participants
+array se target member id ko pull karke array update karna.
+
+what is a webhook?
+A webhook is a way for one application to notify another application
+when an event happens.
+For example, imagine you're building an e-commerce application.
+A customer pays ₹1,000 using Razorpay.
+Your application needs to know whether the payment succeeded.
+Instead of continuously asking Razorpay:
+"Payment completed? Payment completed? Payment completed?"
+Razorpay sends an HTTP request to your backend when the payment
+event occurs.
+WebSocket vs Webhook
+WebSocket Webhook
+Maintains a live
+connection
+Uses HTTP requests
+Both sides can exchange
+events
+Usually external service →
+your backend
+Used for chat, live
+notifications
+Used for payments, GitHub
+events, etc.
+Socket.IO Express HTTP endpoint
+A webhook does not require you to keep a persistent connection open.
+In a real integration, payment provider HTTP request bhejta hai, aur
+backend ko payment event trust karne se pehle uski signature verify
+karni hoti hai.
+
+Payment lifecycle overview
+React client interface
+User Pay button click karega
+Order ya payment creation request bhejta hai
+Node.js backend setup
+Gateway provider ke saath checkout order initiate hota hai
+End user payment step execute karta hai
+Razorpay service
+Transaction payload event trigger hota hai
+Target webhook route par HTTP POST call aati hai
+Node.js webhook handler
+Signature verify karke event validate karo, aur MongoDB document state update kar do
+Signature verification ki
+zaroorat kyu hoti hai?
+Maan lo kisi attacker ko tumhara webhook route pata chal gaya:
+https://yourapp.com/webhook/razorpay
+Toh wo Postman ke through fake payment payload bhej sakta hai:
+What is a payment gateway? Payment gateway ek service hai jo
+customer, merchant, aur bank ke beech online transaction process
+karti hai.
+What is the difference between frontend and backend payment
+logicFrontend UI payment process initiate karta hai, jabki backend secure session generate,
+event verification, aur final database state update handle karta hai.
+Payment gateway ke complete setup flow ko explain karo.
+Standard Interview Response:
+"MERN stack application me jab client Buy Now trigger karta hai, tab React interface Express
+endpoint ko hit karta hai. Server level par product data aur price verify karke, database document
+save hota hai aur Stripe Checkout Session generate hota hai.
+
+Backend se response URL aate hi frontend user ko Stripe hosted checkout interface par forward kar
+deta hai.
+Transaction finish hone ke baad Stripe webhook notification call fire karta hai. Server par event
+signature check karke MongoDB record state sync kar di jati hai. Direct UI confirmation par depend
+nahi karte kyunki end-user tab exit kar sakta hai ya payload mutate ho sakta hai."
+Stripe includes a signature header with webhook requests.
+Agar payment successful ho jaye par frontend ko response na mile, toh kya
+hoga?
+Standard Interview Response:
+"Frontend ko response na milne par hum payment ko failed consider nahi karte. Database me final
+transaction status sync karne ki responsibility webhook ki hoti hai. Jab end-user order page par
+wapas aayega, toh client application server se latest status fetch kar legi."
+What if the user clicks Pay multiple times?
+User clicks Pay.
+1. Frontend disables the Pay button and shows a loading state to prevent multiple clicks.
+2. Frontend sends the orderId to the backend.
+3. Backend checks whether a payment attempt already exists for that order.
+4. If no payment attempt exists, backend generates a unique idempotency key.
+5. Backend saves the idempotency key and payment status (PENDING) in the database.
+6. Backend sends a payment creation request to the payment gateway using the same
+idempotency key, if supported by the gateway API.
+7. Payment gateway creates a payment session and returns the gateway payment or order ID.
+8. Backend saves the gateway payment ID in the database and returns the payment session details
+to the frontend.
+9. If the same request comes again, backend checks the existing payment attempt and returns the
+existing payment session instead of creating a new one.
+10. If two requests arrive simultaneously, database unique constraints and transaction handling
+prevent duplicate payment attempts.
+11. After the user completes payment, backend verifies the payment using the gateway response
+or verified webhook.
+12. Backend updates the payment status to SUCCESS and marks the order as paid.
+13. If payment is already successful, any repeated request returns the existing payment result
+instead of initiating another charge.
+
+This way, I prevent duplicate payment sessions, duplicate processing, and duplicate charges.
+Yes. Payment sessions can have an expiry time, but the exact duration depends on the payment
+gateway and payment method.
+How expiry works
+Suppose:
+Order ID = 101
+Payment Session = PAY123
+Status = PENDING
+Expiry = 15 minutes
+1. User clicks Pay.
+2. Backend creates a payment session.
+3. Backend saves the expiry time in the database.
+4. User does not complete payment within 15 minutes.
+5. The payment attempt expires.
+6. User can initiate a new payment attempt with a new idempotency key.
+
+What if the payment fails? Update payment status and provide retry flow
+What if the user closes the checkout page? Keep pending state and reconcile later
+How do you prevent duplicate webhook processing? Event ID tracking and idempotent updates
+Vector Database
+But now imagine the user searches:
+I want a phone with a good camera for photography.
+Your database does not automatically understand that:
+● iPhone 16 has a good camera.
+● Samsung Galaxy S25 has a good camera.
+● Both products are related to photography.
+You can build filters and keyword searches, but understanding meaning requires an additional
+technique.
+This is where embeddings and vector search become useful.
+A Vector Database is a database designed to store numerical vectors (embeddings) and find vectors
+that are similar to a given query vector.
+
+It helps you search data based on meaning or similarity rather than only exact words.
+What is an Embedding? Before understanding Vector DB, you must understand embeddings.
+An embedding is a list of numbers that represents the meaning or features of data.
+Who creates embeddings?
+Not the Vector Database itself in the normal architecture.
+An embedding model creates them.
+Examples:
+● OpenAI embedding models
+● Google embedding models
+● Cohere embedding models
+● Open-source models such as BGE
+Text
+  |
+  v
+Embedding Model
+  |
+  v
+Numerical Vector
+  |
+  v
+Vector Database
+The embedding model converts text into numbers. The Vector DB stores those numbers and
+searches for similar numbers.
+chunk overlap?
+Sometimes we keep a small part of the previous chunk in the next chunk.
+RAG Retrieval-Augmented Generation.
+RAG has 2 main flows
+
+Flow 1
+Data Ingestion Flow
+How we prepare our documents and store them in the Vector DB.
+Documents → Chunks → Embeddings → Vector DB
+Flow 2
+Question / Retrieval Flow
+How a user's question is answered using stored data.
+Question → Search → Relevant data → LLM → Answer
+Now, how will a Vector DB understand the meaning of these sentences?
+A computer cannot directly compare the meaning of normal sentences like humans do.
+We need to convert each chunk into numbers.
+That is where an Embedding Model comes in.
+An embedding is a list of numbers that represents the meaning of text.
+"Employees are eligible for 20 paid leaves per year."
+Embedding Model
+Example: OpenAI embedding model
+Output vector
+[0.12, -0.45, 0.78, 0.23, ...]
+The list of numbers is called a vector.
+We send each chunk to the embedding model.
+Chunk 1
+Employees are eligible for 20 paid leaves per year.
+Embedding Model
+Vector 1: [0.12, -0.45, 0.78, ...]
+Chunk 2
+Employees must request leave at least 3 days in advance.
+Embedding Model
+
+Vector 2: [0.31, 0.09, -0.62, ...]
+Chunk 3
+Unused paid leaves can be carried forward up to 5 days.
+Embedding Model
+Vector 3: [-0.17, 0.53, 0.21, ...]
+Now each chunk has a corresponding vector.
+Important distinction
+Component Responsibility
+Document Loader Extracts text
+Chunking Splits text
+Embedding Model Converts text into vectors
+Vector DB Stores and searches vectors
+Step 4: Storing Embeddings in Vector DB
+First, what do we have?
+From Step 3, we have:
+● Original text (chunk)
+● Numerical vector (embedding)
+Now we need to store them in a database so we can search them later.
+What exactly do we store?
+Usually, we store three important things:
+1. ID – unique identifier for the chunk.
+2. Text – original chunk text.
+
+3. Embedding – numerical vector generated by the embedding model.
+We can also store metadata, such as the document name, page number, employee policy category,
+and so on.
+Once all chunks are stored, the ingestion flow is complete. We can then use those records when a
+user asks a question.
+Flow 2: Question / Retrieval Flow
+Flow 2 — Steps
+We will learn these one by one:
+1. User asks a question.
+2. Convert the question into an embedding.
+3. Search the Vector DB for similar chunks.
+4. Send retrieved information and the question to the LLM.
+5. LLM generates the answer.
+The frontend sends the user's question to our backend API.
+The backend received this question from the employee:
+"How many paid leaves can I carry forward?"
+Remember, during Flow 1, we converted every document chunk into a numerical vector.
+Now we need to convert the user's question into a vector too.
+Why? Because the Vector DB searches for similar vectors, not just the meaning of normal text
+directly.
+How does it work?
+We send the user's question to the same embedding model (or a compatible model) that we used
+during ingestion.
+Now the question is represented as a vector.
+We now have:
+● Stored vectors for our document chunks.
+● A new vector for the user's question.
+First, what do we have?
+We have:
+1. Stored document chunks and their embeddings from Flow 1.
+2. The user's question embedding from Step 2.
+
+Now we need to find which stored chunks are most relevant to the user's question.
+Example
+User asks:
+"How many paid leaves can I carry forward?"
+Our Vector DB contains these records:
+Stored chunks
+Chunk 1
+Employees are eligible for 20 paid leaves per year.
+Chunk 2
+Employees must request leave at least 3 days in advance.
+Chunk 3
+Unused paid leaves can be carried forward up to 5 days.
+The Vector DB compares the question vector with the stored chunk vectors using a similarity
+method, such as cosine similarity.
+It finds which vectors are closest in meaning.
+What is similarity search?
+In simple English:
+Similarity search means finding stored text whose meaning is close to the user's question.Even
+though the exact wording may differ, their meanings are related.
+For example, the user says "carry forward leaves", while the document says "unused paid leaves
+can be carried forward."
+What does the Vector DB return?
+Suppose we ask it to return the top 2 matching chunks (topK = 2).
+Search result
+The Vector DB returns the matching records, often including:
+● Chunk text
+● ID
+● Metadata
+
+● Similarity score or distance
+It does not generate the final natural-language answer. It only retrieves relevant information.
+Step 4: Send Question + Retrieved Context to LLM
+Now our backend sends both the question and the retrieved information to the LL
+Why do we need to send both?
+Imagine you ask ChatGPT:
+"How many paid leaves can I carry forward?"
+Without your company's policy, the LLM does not know your company's actual rule.
+But if we provide the retrieved policy text, the LLM can answer using that information.
+Ready to generate an answer
+The LLM has the relevant company policy available in its prompt.
+What does the backend actually send?
+Usually, we construct a prompt containing instructions, context, and the user's question.
+For example:
+You are a company policy assistant.
+
+Use the provided context to answer the question.
+If the answer is not present in the context,
+say that you don't have enough information.
+
+Context:
+Unused paid leaves can be carried forward up to 5 days.
+
+Question:
+How many paid leaves can I carry forward?
+Then the backend sends this prompt to the LLM API.
+
+Important: The Vector DB does not directly talk to the LLM in every architecture. Usually, our
+backend receives the search results and then calls the LLM.
+Flow 2 — Step 5: LLM Generates the Final Answer
+Final Answer
+"According to the company leave policy, you can carry forward up to 5 unused paid leaves."
+The backend receives the LLM's response and sends it back to the React frontend.
+The employee sees the answer in the chatbot.
+Your backend requests the search, and MongoDB Atlas Vector Search performs the actual similarity
+search.
+The embedding model only converts text into vectors. It does not search your database.
+Step 1: Backend receives the question
+Step 2: Backend sends the question to the embedding model
+The embedding model converts the question into a vector.
+Question → Embedding Model → Question Vector
+Step 3: Backend sends that vector to MongoDB
+Your backend makes a search request:
+const results = await collection.aggregate([
+  {
+    $vectorSearch: {
+      index: "vector_index",
+      path: "embedding",
+      queryVector: questionEmbedding,
+      numCandidates: 100,
+      limit: 3
+    }
+  }
+]).toArray();
+Here:
+
+● queryVector: user's question embedding.
+● path: the field containing stored embeddings.
+● limit: 3: return the three closest matching chunks.
+● MongoDB performs the similarity search.
+Step 4: MongoDB returns matching chunks
+MongoDB does not understand English like a human. It compares numerical vectors using
+mathematics.MongoDB searches numbers, but returns the original text stored alongside those
+numbers.Before sending the question and retrieved chunks to the LLM, our backend can also
+provide instructions telling the LLM how to behave and how to generate the answer.
+So the complete RAG process is:
+Ingestion → Retrieval → Generation
+A queue is a place where jobs wait until a worker is ready to process them.
+Worker picks jobs
+Processes them one by one or concurrently
+A worker is a backend process whose responsibility is to execute jobs from the queue.
+Queue and worker using BullMQ
+For Node.js, one common option is BullMQ.
+It uses Redis to store and coordinate jobs.
+This creates the queue.
+const { Queue } = require("bullmq");
+
+const notificationQueue = new Queue("notifications", {
+  connection: {
+    host: "localhost",
+    port: 6379
+  }
+});
+
+module.exports = notificationQueue;
+
+What is happening?
+● Queue creates a job queue.
+● "notifications" is the queue name.
+● Redis stores the queue's job data and state.
+● The API can add jobs to it.
+When admin clicks OK:
+const notificationQueue = require("./queue");
+
+app.post("/send-notification", async (req, res) => {
+
+  await notificationQueue.add("send-notification", {
+    userId: "user123",
+    message: "New announcement!"
+  });
+
+  res.json({
+    message: "Notification job added"
+  });
+});
+Notice: Express does not send the notification here.
+It only adds the job to the queue.
+This process consumes jobs.
+const { Worker } = require("bullmq");
+
+const worker = new Worker(
+  "notifications",
+  async (job) => {
+
+    console.log("Processing:", job.data);
+
+// Send notification here
+    // Save delivery status in MongoDB
+  },
+  {
+    connection: {
+      host: "localhost",
+      port: 6379
+    }
+  }
+);
+When a job is available, BullMQ gives it to the worker's processing function.
+The worker then performs the actual task.
+
+Technology What it does
+BullMQ Manages background jobs
+Redis Stores queue state and coordinates workers
+Worker Executes job logic
+MongoDB Stores notification records
+Socket.IO Pushes events to connected browsers
+
+Component Responsibility
+Queue Holds the jobs waiting to be processed
+Worker Takes a job and does the actual work
+Redis Stores queue and job information
+MongoDB Stores notification records
+What is API rate limiting? Allow a user or IP address to make only a limited number of API requests
+within a certain time.
+Your login API allows:
+● 5 requests per minute per IP.
+● If someone sends 100 requests in one minute, the extra requests are blocked temporarily.
+Redis is a very fast data store that keeps data in memory (RAM).For example, your application has:
+● MongoDB: stores users, orders, notifications, and other application data.
+● Redis: stores data that needs very fast access, such as cache values, temporary counters,
+sessions, and queue jobs.
+FCM (Firebase Cloud Messaging) is a service that lets your backend send push notifications to
+Android, iOS, and Web applications.
+An FCM token is a registration identifier associated with an app installation or browser.

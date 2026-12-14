@@ -1,0 +1,282 @@
+Nextjs Notes
+Source: NextJs.docx.pdf
+
+Block elements take the full width of the page by default.Even if the content is small, the element
+occupies the entire line, so the next element starts on a new line. Common Block Elements
+div p li h1 – h6 footer  Starts on a new line
+Inline elements do NOT start on a new line.They only take the width of their content.
+span a strong img Stay in the same line
+div is a block-level element span is an inline element
+An attribute gives extra information about an HTML element. href src alt style id
+Both id and class are HTML attributes used to identify elements so that we can apply
+CSS styling or JavaScript behavior.The main difference is uniqueness and reuse. id is
+used to identify one unique element in a page.An id must be unique Only one element
+should use that id
+<div id="header">Website Header</div>
+#header {
+  background: black;
+  color: white ;
+} Here # is used for id selector.
+class is used to group multiple elements together. The same class can be used many
+times One element can also have multiple classes
+<p class="text">Hello</p>
+<p class="text">World</p>
+.text {
+  color: blue;
+} Here . is used for class selector.
+Semantic HTML means using HTML elements that describe the meaning of the content,
+such as header, nav, article, and footer. These tags make the code more readable and
+improve SEO and accessibility.
+A table is used to display data in rows and columns,
+The main tags used in a table are:
+● table → creates the table
+● tr → table row
+● th → table header cell
+
+● td → table data cell
+<table border="1">
+  <tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>City</th>
+  </tr>
+
+  <tr>
+    <td>Tinkal</td>
+    <td>22</td>
+    <td>Jaipur</td>
+  </tr>
+
+  <tr>
+    <td>Rahul</td>
+    <td>23</td>
+    <td>Delhi</td>
+  </tr>
+</table>
+th (Table Header)
+Used for column headings.
+There are three ways to apply CSS to HTML. Inline Inside HTML tag , internal
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+
+p {
+  color: blue;
+}
+</style>
+</head>
+
+<body>
+<p>Hello</p>
+<p>World</p>
+</body>
+</html>
+External Separate CSS file
+Every HTML element on a page is treated like a box. The box model describes the
+structure of that box.
+The box has four layers:
+1. Content
+
+2. Padding
+
+3. Border
+
+4. Margin
+
+Padding is the space between content and border. Border wraps around padding and
+content. Margin is the space outside the element. It creates distance between elements.
+Flexbox is used for 1-dimensional layouts (row or column).
+.container {
+  display: flex;
+}
+Now all children become flex items.
+<div class="container">
+
+<div>1</div>
+ <div>2</div>
+ <div>3</div>
+</div>
+By default, Flexbox places items in a row (left → right).
+flex-direction
+flex-direction controls the direction of the flex items.
+1. Row (default)
+Items appear horizontally.
+.container {
+ display: flex;
+ flex-direction: row;
+}
+Result:
+1  2  3
+
+2. Column
+Items appear vertically (top → bottom).
+.container {
+ display: flex;
+ flex-direction: column;
+}
+Result:
+1
+2
+3
+
+3. Row Reverse
+Items appear right → left.
+.container {
+ display: flex;
+ flex-direction: row-reverse;
+}
+Result:
+3  2  1
+.container {
+  display: flex;
+  flex-direction: column-reverse;
+}
+Grid is used for 2-dimensional layouts. That means we can control rows and columns
+together.
+Flexbox works in one direction (row OR column), but Grid works in both directions at
+the same time.
+We enable grid on the parent container. Then we define columns using
+grid-template-columns and rows using grid-template-rows.
+.container {
+  display: grid;
+}
+<div class="container">
+  <div>1</div>
+  <div>2</div>
+  <div>3</div>
+  <div>4</div>
+</div>
+grid-template-columns
+
+This property defines how many columns we want.
+Example:
+.container {
+ display: grid;
+ grid-template-columns: 100px 100px 100px;
+}
+Result:
+1   2   3
+4
+3 columns are created.
+Every HTML element has a default display type. The display property lets you change
+how an element behaves in layout—whether it starts a new line, how wide it is, and how it
+interacts with other elements. display: block;
+display: block
+Block elements:
+● start on a new line
+
+● take the full width available
+
+● allow width and height to be set
+<div>Box 1</div>
+<div>Box 2</div>
+Both appear on separate lines.
+Typical block elements:
+● div
+
+● p
+
+● h1–h6
+div {
+  display: block;
+
+}
+display: inline
+Inline elements:
+● stay on the same line
+
+● take only the width of their content
+
+● width and height usually don’t work
+display: inline-block
+inline-block is like a hybrid of inline and block.
+It:
+● stays in the same line
+
+● allows width and height
+display: none
+This completely hides the element from the page.
+display: none;
+The element:
+● is not visible
+
+● takes no space in layout
+visibility: hidden Element invisible but space remains
+The position property decides how an element is placed on the page. It works together
+with the properties top, bottom, left, and right to move elements.
+static is the default position of all elements.
+Element follows the normal page flow
+top, left, right, bottom do not work
+relative means the element moves from its original position.
+.box {
+
+position: relative;
+  top: 20px;
+}
+Relative positioning moves an element relative to its original position while keeping its
+space in the layout.
+fixed It does not move when scrolling. it stays in the same place when the page scrolls.
+
+
+Next.js is a React framework developed by Vercel that helps you build fast, scalable, and
+SEO-friendly web applications.
+✅ Client-Side Rendering (CSR) —
+Client-Side Rendering means the server sends a mostly empty HTML page, and the browser builds
+the UI using JavaScript.
+When the page loads:
+● The browser first receives basic HTML.
+● Then it downloads JavaScript.
+● JavaScript creates the UI and adds content dynamically.
+● After that, the page becomes interactive.
+
+If the user clicks something:
+● Only the required part updates
+● The page does not reload fully
+
+ This makes the user experience smooth, like a single-page application.
+✅ Server-Side Rendering (SSR) —
+Server-Side Rendering means the server generates the complete HTML page before sending it to
+the browser.
+When the user requests a page:
+● The server prepares fully rendered HTML with content
+● The browser shows it immediately
+● Then JavaScript loads to make it interactive
+
+Page,txt
+Next.js App Router ek file-based routing system use karta hai, jisme har route segment (yaani har
+folder) ke andar ek specific file page.tsx honi chahiye jo actual UI serve karti hai.
+Isliye agar hum page.tsx ka naam badal kar kuch aur jaise home.tsx ya tinkal.tsx rakh dete hain, to
+Next.js use route ke liye koi valid page nahi samjhta, aur wo route break ho jaata hai.
+Ye ek convention hai jo Next.js follow karta hai — jaise layout.tsx, error.tsx, loading.tsx bhi special
+files hain.
+Components ka naam hum kuch bhi rakh sakte hain, lekin route serve karne wali file ka naam
+page.tsx hi hona chahiye.
+page.tsx is a special filename in Next.js App Router.
+Changing it breaks the route because Next.js expects it to find and render a file named exactly
+page.tsx for each route segment.
+Static Site Generation (SSG)
+Static Site Generation means the HTML pages are pre-built at build time, not when the user
+requests them.
+● During the build process, Next.js generates the full HTML with data.
+● These pages are stored as static files.
+● When a user opens the website, the page is served directly from a CDN.
+Because of this:
+● The page loads very fast
+● It is SEO friendly
+● It reduces load on the server
+ISR (Incremental Static Regeneration)
+Incremental Static Regeneration is a feature in Next.js that allows you to update static pages after
+the site is built, without rebuilding the entire application.
+● Initially, the page is generated using SSG (at build time)
+● After deployment, Next.js can re-generate the page in the background
+● This happens based on a time interval (called revalidation)
+So users get:
+● Fast static pages (like SSG)
+● But with updated data (like SSR)
+
+PPR (Partial Pre-Rendering)
+
+Partial Pre-Rendering (PPR) ek hybrid rendering approach hai Next.js mein, jisme ek hi
+page ke kuch parts statically render hote hain (SSG/ISR) aur kuch parts dynamically
+server-render hote hain (SSR) — ek hi request ke andar!
